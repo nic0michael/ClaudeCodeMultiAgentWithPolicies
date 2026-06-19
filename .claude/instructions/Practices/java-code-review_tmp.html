@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>java-code-review.md</title>
+    <meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+    
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+html,footer,header{
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Custom MD PDF CSS
+ */
+html,footer,header{
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+
+ }
+body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+<link rel="stylesheet" href="file:///r%3A/2.Travail/1.Enseignement/Cours/_1.Outils/2.Developpement/1.SCSS/main.css" type="text/css"><link rel="stylesheet" href="file:///d%3A/rdaros/Cours/_1.Outils/2.Developpement/1.SCSS/main.css" type="text/css">
+</head>
+
+<body>
+    <h1 id="java-code-review-standards">Java Code Review Standards</h1>
+<p><strong>Prerequisites:</strong> Read <a href="./code-review-practices.md">code-review-practices.md</a> for universal principles.</p>
+<hr>
+<h2 id="1-naming-conventions">1. Naming Conventions</h2>
+<pre class="hljs"><code><div><span class="hljs-keyword">public</span> <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">UserService</span> </span>{ }          <span class="hljs-comment">// PascalCase for classes</span>
+<span class="hljs-keyword">public</span> <span class="hljs-class"><span class="hljs-keyword">interface</span> <span class="hljs-title">OrderRepository</span> </span>{ }  <span class="hljs-comment">// PascalCase for interfaces</span>
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">enum</span> OrderStatus { }           <span class="hljs-comment">// PascalCase for enums</span>
+<span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">calculateTotal</span><span class="hljs-params">()</span> </span>{ }      <span class="hljs-comment">// camelCase for methods</span>
+<span class="hljs-keyword">private</span> <span class="hljs-keyword">int</span> orderCount;               <span class="hljs-comment">// camelCase for variables</span>
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">final</span> <span class="hljs-keyword">int</span> MAX_RETRIES = <span class="hljs-number">3</span>;  <span class="hljs-comment">// UPPER_SNAKE_CASE for constants</span>
+<span class="hljs-keyword">package</span> com.company.order.service;    <span class="hljs-comment">// lowercase for packages</span>
+</div></code></pre>
+<hr>
+<h2 id="2-method-design">2. Method Design</h2>
+<p><strong>Max 20 Lines:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-comment">// ✅ Extract focused methods</span>
+<span class="hljs-function"><span class="hljs-keyword">public</span> Order <span class="hljs-title">processOrder</span><span class="hljs-params">(OrderRequest request)</span> </span>{
+    validateOrder(request);
+    Order order = createOrder(request);
+    saveOrder(order);
+    sendConfirmation(request.getEmail());
+    <span class="hljs-keyword">return</span> order;
+}
+</div></code></pre>
+<p><strong>Max 3 Parameters:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-comment">// ❌ public User createUser(String name, String email, int age, String address, String phone, String country, String zipCode)</span>
+<span class="hljs-comment">// ✅ public User createUser(UserCreationRequest request)</span>
+</div></code></pre>
+<hr>
+<h2 id="3-exception-handling">3. Exception Handling</h2>
+<p><strong>Never Swallow:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-comment">// 🔴 CRITICAL: try { criticalOperation(); } catch (Exception e) { }</span>
+<span class="hljs-comment">// ✅ try { criticalOperation(); } catch (Exception e) { log.error(...); throw new ProcessingException(..., e); }</span>
+</div></code></pre>
+<p><strong>Catch Specific:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-comment">// ❌ catch (Exception e)</span>
+<span class="hljs-comment">// ✅ catch (NotFoundException e) { ... } catch (ProcessingException e) { ... }</span>
+</div></code></pre>
+<p><strong>Custom Hierarchy:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-keyword">public</span> <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">ApplicationException</span> <span class="hljs-keyword">extends</span> <span class="hljs-title">RuntimeException</span> </span>{
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">ApplicationException</span><span class="hljs-params">(String message, Throwable cause)</span> </span>{ <span class="hljs-keyword">super</span>(message, cause); }
+}
+<span class="hljs-keyword">public</span> <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">ValidationException</span> <span class="hljs-keyword">extends</span> <span class="hljs-title">ApplicationException</span> </span>{ }
+<span class="hljs-keyword">public</span> <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">NotFoundException</span> <span class="hljs-keyword">extends</span> <span class="hljs-title">ApplicationException</span> </span>{ }
+</div></code></pre>
+<hr>
+<h2 id="4-null-safety">4. Null Safety</h2>
+<p><strong>Return Optional:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-comment">// ❌ public User findUser(Long id) { return repository.findById(id); }  // May be null</span>
+<span class="hljs-comment">// ✅ public Optional&lt;User&gt; findUser(Long id) { return repository.findById(id); }</span>
+<span class="hljs-comment">// Usage: findUser(123L).ifPresent(this::process);</span>
+<span class="hljs-comment">// Or: User user = findUser(123L).orElseThrow(() -&gt; new NotFoundException(...));</span>
+</div></code></pre>
+<p><strong>Never Pass Null:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-comment">// ✅ public void processOrder(@NonNull Order order)</span>
+<span class="hljs-comment">// ✅ Validate at boundaries with @Valid</span>
+</div></code></pre>
+<hr>
+<h2 id="5-collections-and-streams">5. Collections and Streams</h2>
+<p><strong>Use Streams:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-comment">// ✅ List&lt;String&gt; names = users.stream()</span>
+<span class="hljs-comment">//     .filter(User::isActive)</span>
+<span class="hljs-comment">//     .map(User::getName)</span>
+<span class="hljs-comment">//     .collect(Collectors.toList());</span>
+</div></code></pre>
+<p><strong>Initialize Collections:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-comment">// ❌ private List&lt;String&gt; tags;  // null</span>
+<span class="hljs-comment">// ✅ private List&lt;String&gt; tags = new ArrayList&lt;&gt;();</span>
+<span class="hljs-comment">// ✅ private List&lt;String&gt; tags = List.of();  // Immutable empty</span>
+</div></code></pre>
+<p><strong>Don't Return Null Collections:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-comment">// ❌ return null;</span>
+<span class="hljs-comment">// ✅ return Collections.emptyList();</span>
+</div></code></pre>
+<hr>
+<h2 id="6-spring-boot">6. Spring Boot</h2>
+<p><strong>Controller:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-meta">@RestController</span>
+<span class="hljs-meta">@RequestMapping</span>(<span class="hljs-string">"/api/v1/users"</span>)
+<span class="hljs-meta">@RequiredArgsConstructor</span>
+<span class="hljs-keyword">public</span> <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">UserController</span> </span>{
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> UserService userService;
+    
+    <span class="hljs-meta">@GetMapping</span>(<span class="hljs-string">"/{id}"</span>)
+    <span class="hljs-function"><span class="hljs-keyword">public</span> ResponseEntity&lt;UserResponse&gt; <span class="hljs-title">getUser</span><span class="hljs-params">(@PathVariable Long id)</span> </span>{
+        User user = userService.findById(id)
+            .orElseThrow(() -&gt; <span class="hljs-keyword">new</span> NotFoundException(<span class="hljs-string">"User not found"</span>));
+        <span class="hljs-keyword">return</span> ResponseEntity.ok(toResponse(user));
+    }
+    
+    <span class="hljs-meta">@PostMapping</span>
+    <span class="hljs-function"><span class="hljs-keyword">public</span> ResponseEntity&lt;UserResponse&gt; <span class="hljs-title">createUser</span><span class="hljs-params">(@Valid @RequestBody UserCreateRequest request)</span> </span>{
+        User user = userService.create(request);
+        <span class="hljs-keyword">return</span> ResponseEntity.status(HttpStatus.CREATED).body(toResponse(user));
+    }
+}
+</div></code></pre>
+<p><strong>Controller Checklist:</strong></p>
+<ul>
+<li><input type="checkbox" id="checkbox0"><label for="checkbox0">Returns </label><code>ResponseEntity&lt;T&gt;</code>, not plain objects</li>
+<li><input type="checkbox" id="checkbox1"><label for="checkbox1">Uses </label><code>@Valid</code> for request validation</li>
+<li><input type="checkbox" id="checkbox2"><label for="checkbox2">Correct HTTP status codes (200, 201, 204, 404)</label></li>
+<li><input type="checkbox" id="checkbox3"><label for="checkbox3">No business logic in controller</label></li>
+<li><input type="checkbox" id="checkbox4"><label for="checkbox4">Uses DTOs, not domain entities in responses</label></li>
+</ul>
+<p><strong>Service:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-meta">@Service</span>
+<span class="hljs-meta">@RequiredArgsConstructor</span>
+<span class="hljs-meta">@Slf</span>4j
+<span class="hljs-keyword">public</span> <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">UserService</span> </span>{
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> UserRepository userRepository;
+    
+    <span class="hljs-meta">@Transactional</span>
+    <span class="hljs-function"><span class="hljs-keyword">public</span> User <span class="hljs-title">create</span><span class="hljs-params">(UserCreateRequest request)</span> </span>{
+        User user = User.builder()
+            .name(request.getName())
+            .email(request.getEmail())
+            .status(UserStatus.ACTIVE)
+            .build();
+        User saved = userRepository.save(user);
+        log.info(<span class="hljs-string">"Created user with id {}"</span>, saved.getId());
+        <span class="hljs-keyword">return</span> saved;
+    }
+    
+    <span class="hljs-meta">@Transactional</span>(readOnly = <span class="hljs-keyword">true</span>)
+    <span class="hljs-function"><span class="hljs-keyword">public</span> Optional&lt;User&gt; <span class="hljs-title">findById</span><span class="hljs-params">(Long id)</span> </span>{
+        <span class="hljs-keyword">return</span> userRepository.findById(id);
+    }
+}
+</div></code></pre>
+<p><strong>Service Checklist:</strong></p>
+<ul>
+<li><input type="checkbox" id="checkbox5"><label for="checkbox5">Uses </label><code>@Transactional</code> appropriately</li>
+<li><input type="checkbox" id="checkbox6"><label for="checkbox6">Uses </label><code>@Transactional(readOnly = true)</code> for queries</li>
+<li><input type="checkbox" id="checkbox7"><label for="checkbox7">Contains business logic, not controller concerns</label></li>
+<li><input type="checkbox" id="checkbox8"><label for="checkbox8">Dependencies injected via constructor</label></li>
+<li><input type="checkbox" id="checkbox9"><label for="checkbox9">Logs important operations</label></li>
+</ul>
+<p><strong>Repository:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-meta">@Repository</span>
+<span class="hljs-keyword">public</span> <span class="hljs-class"><span class="hljs-keyword">interface</span> <span class="hljs-title">UserRepository</span> <span class="hljs-keyword">extends</span> <span class="hljs-title">JpaRepository</span>&lt;<span class="hljs-title">User</span>, <span class="hljs-title">Long</span>&gt; </span>{
+    <span class="hljs-function">Optional&lt;User&gt; <span class="hljs-title">findByEmail</span><span class="hljs-params">(String email)</span></span>;
+    
+    <span class="hljs-meta">@Query</span>(<span class="hljs-string">"SELECT u FROM User u WHERE u.status = :status"</span>)
+    <span class="hljs-function">List&lt;User&gt; <span class="hljs-title">findByStatus</span><span class="hljs-params">(@Param(<span class="hljs-string">"status"</span>)</span> UserStatus status)</span>;
+}
+</div></code></pre>
+<p><strong>Repository Checklist:</strong></p>
+<ul>
+<li><input type="checkbox" id="checkbox10"><label for="checkbox10">Extends </label><code>JpaRepository&lt;Entity, ID&gt;</code></li>
+<li><input type="checkbox" id="checkbox11"><label for="checkbox11">Uses JPQL, not native SQL (unless necessary)</label></li>
+<li><input type="checkbox" id="checkbox12"><label for="checkbox12">Returns </label><code>Optional&lt;T&gt;</code> for single results</li>
+<li><input type="checkbox" id="checkbox13"><label for="checkbox13">No business logic in repository</label></li>
+</ul>
+<hr>
+<h2 id="7-jpa-entity-design">7. JPA Entity Design</h2>
+<pre class="hljs"><code><div><span class="hljs-meta">@Entity</span>
+<span class="hljs-meta">@Table</span>(name = <span class="hljs-string">"users"</span>)
+<span class="hljs-meta">@Getter</span>
+<span class="hljs-meta">@Setter</span>
+<span class="hljs-meta">@NoArgsConstructor</span>
+<span class="hljs-meta">@AllArgsConstructor</span>
+<span class="hljs-meta">@Builder</span>
+<span class="hljs-keyword">public</span> <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">User</span> </span>{
+    <span class="hljs-meta">@Id</span>
+    <span class="hljs-meta">@GeneratedValue</span>(strategy = GenerationType.IDENTITY)
+    <span class="hljs-keyword">private</span> Long id;
+    
+    <span class="hljs-meta">@Column</span>(nullable = <span class="hljs-keyword">false</span>, length = <span class="hljs-number">100</span>)
+    <span class="hljs-keyword">private</span> String name;
+    
+    <span class="hljs-meta">@Column</span>(nullable = <span class="hljs-keyword">false</span>, unique = <span class="hljs-keyword">true</span>, length = <span class="hljs-number">255</span>)
+    <span class="hljs-keyword">private</span> String email;
+    
+    <span class="hljs-meta">@Enumerated</span>(EnumType.STRING)
+    <span class="hljs-meta">@Column</span>(nullable = <span class="hljs-keyword">false</span>)
+    <span class="hljs-keyword">private</span> UserStatus status;
+    
+    <span class="hljs-meta">@OneToMany</span>(mappedBy = <span class="hljs-string">"user"</span>, cascade = CascadeType.ALL, orphanRemoval = <span class="hljs-keyword">true</span>)
+    <span class="hljs-keyword">private</span> List&lt;Order&gt; orders = <span class="hljs-keyword">new</span> ArrayList&lt;&gt;();
+    
+    <span class="hljs-meta">@CreatedDate</span>
+    <span class="hljs-meta">@Column</span>(nullable = <span class="hljs-keyword">false</span>, updatable = <span class="hljs-keyword">false</span>)
+    <span class="hljs-keyword">private</span> LocalDateTime createdAt;
+    
+    <span class="hljs-meta">@LastModifiedDate</span>
+    <span class="hljs-meta">@Column</span>(nullable = <span class="hljs-keyword">false</span>)
+    <span class="hljs-keyword">private</span> LocalDateTime updatedAt;
+}
+</div></code></pre>
+<p><strong>Entity Checklist:</strong></p>
+<ul>
+<li><input type="checkbox" id="checkbox14"><label for="checkbox14">Uses </label><code>GenerationType.IDENTITY</code> for primary keys</li>
+<li><input type="checkbox" id="checkbox15"><label for="checkbox15">Uses </label><code>EnumType.STRING</code> (not ORDINAL) for enums</li>
+<li><input type="checkbox" id="checkbox16"><label for="checkbox16">Initializes collections to avoid null</label></li>
+<li><input type="checkbox" id="checkbox17"><label for="checkbox17">Uses </label><code>@Column(nullable = false)</code> where appropriate</li>
+<li><input type="checkbox" id="checkbox18"><label for="checkbox18">Uses </label><code>@CreatedDate</code> and <code>@LastModifiedDate</code> for audit fields</li>
+<li><input type="checkbox" id="checkbox19"><label for="checkbox19">Lazy loading for relationships (default for </label><code>@OneToMany</code>, <code>@ManyToMany</code>)</li>
+</ul>
+<p><strong>Avoid N+1 Queries:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-comment">// 🔴 CRITICAL: List&lt;User&gt; users = userRepository.findAll();</span>
+<span class="hljs-comment">//              for (User user : users) { user.getOrders().size(); }  // N queries!</span>
+
+<span class="hljs-comment">// ✅ @Query("SELECT u FROM User u LEFT JOIN FETCH u.orders WHERE u.id = :id")</span>
+<span class="hljs-comment">//    Optional&lt;User&gt; findByIdWithOrders(@Param("id") Long id);</span>
+
+<span class="hljs-comment">// ✅ @EntityGraph(attributePaths = {"orders"})</span>
+<span class="hljs-comment">//    List&lt;User&gt; findAll();</span>
+</div></code></pre>
+<hr>
+<h2 id="8-testing-with-junit-5">8. Testing with JUnit 5</h2>
+<p><strong>Test Naming:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-meta">@Test</span>
+<span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">createUser_withValidData_returnsUser</span><span class="hljs-params">()</span> </span>{
+    <span class="hljs-comment">// Arrange</span>
+    UserCreateRequest request = <span class="hljs-keyword">new</span> UserCreateRequest(<span class="hljs-string">"Alice"</span>, <span class="hljs-string">"alice@example.com"</span>);
+    
+    <span class="hljs-comment">// Act</span>
+    User user = userService.create(request);
+    
+    <span class="hljs-comment">// Assert</span>
+    assertThat(user.getName()).isEqualTo(<span class="hljs-string">"Alice"</span>);
+}
+
+<span class="hljs-meta">@Test</span>
+<span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">createUser_withInvalidEmail_throwsValidationException</span><span class="hljs-params">()</span> </span>{
+    assertThrows(ValidationException<span class="hljs-class">.<span class="hljs-keyword">class</span>, () -&gt; <span class="hljs-title">userService</span>.<span class="hljs-title">create</span>(<span class="hljs-title">request</span>))</span>;
+}
+</div></code></pre>
+<p><strong>Test Behavior, Not Mocks:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-comment">// 🟡 WARNING: verify(orderRepository).save(order);  // Testing mock</span>
+<span class="hljs-comment">// ✅ Use in-memory repository or @DataJpaTest, test actual behavior</span>
+</div></code></pre>
+<hr>
+<h2 id="9-lombok-usage">9. Lombok Usage</h2>
+<p><strong>Approved:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-meta">@Getter</span>, <span class="hljs-meta">@Setter</span>, <span class="hljs-meta">@NoArgsConstructor</span>, <span class="hljs-meta">@AllArgsConstructor</span>, <span class="hljs-meta">@Builder</span>, <span class="hljs-meta">@Slf</span>4j, <span class="hljs-meta">@RequiredArgsConstructor</span>
+</div></code></pre>
+<p><strong>Avoid:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-comment">// 🟡 WARNING: @Data on entities (generates equals/hashCode based on all fields)</span>
+<span class="hljs-comment">// ✅ Use @Getter @Setter @EqualsAndHashCode(onlyExplicitlyIncluded = true)</span>
+<span class="hljs-comment">//    @EqualsAndHashCode.Include on @Id field</span>
+</div></code></pre>
+<hr>
+<h2 id="10-security-review">10. Security Review</h2>
+<p><strong>SQL Injection:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-comment">// 🔴 CRITICAL: entityManager.createNativeQuery("SELECT * FROM users WHERE email = '" + email + "'")</span>
+<span class="hljs-comment">// ✅ String query = "SELECT * FROM users WHERE email = :email";</span>
+<span class="hljs-comment">//    entityManager.createNativeQuery(query, User.class).setParameter("email", email);</span>
+</div></code></pre>
+<p><strong>Mass Assignment:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-comment">// 🔴 CRITICAL: public User createUser(@RequestBody User user)  // User can set isAdmin!</span>
+<span class="hljs-comment">// ✅ public User createUser(@Valid @RequestBody UserCreateRequest request)</span>
+<span class="hljs-comment">//    User user = User.builder().name(request.getName()).role(UserRole.USER).build();</span>
+</div></code></pre>
+<p><strong>Hardcoded Secrets:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-comment">// 🔴 CRITICAL: String apiKey = "sk_live_abc123xyz";</span>
+<span class="hljs-comment">// ✅ @Value("${api.key}") private String apiKey;</span>
+</div></code></pre>
+<hr>
+<h2 id="11-performance-review">11. Performance Review</h2>
+<p><strong>N+1 Queries:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-comment">// 🔴 CRITICAL: List&lt;User&gt; users = userRepository.findAll();  // 1 query</span>
+<span class="hljs-comment">//              for (User user : users) { user.getOrders().size(); }  // N queries</span>
+<span class="hljs-comment">// ✅ @Query("SELECT u FROM User u LEFT JOIN FETCH u.orders")</span>
+</div></code></pre>
+<p><strong>String Concatenation:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-comment">// 🟡 WARNING: String result = ""; for (String item : items) { result += item + ","; }</span>
+<span class="hljs-comment">// ✅ StringBuilder result = new StringBuilder(); for (String item : items) { result.append(item).append(","); }</span>
+<span class="hljs-comment">// ✅ String result = items.stream().collect(Collectors.joining(","));</span>
+</div></code></pre>
+<hr>
+<h2 id="12-review-checklist">12. Review Checklist</h2>
+<p><strong>Java Conventions:</strong></p>
+<ul>
+<li><input type="checkbox" id="checkbox20"><label for="checkbox20">PascalCase for classes, interfaces, enums</label></li>
+<li><input type="checkbox" id="checkbox21"><label for="checkbox21">camelCase for methods and variables</label></li>
+<li><input type="checkbox" id="checkbox22"><label for="checkbox22">UPPER_SNAKE_CASE for constants</label></li>
+<li><input type="checkbox" id="checkbox23"><label for="checkbox23">Package names lowercase</label></li>
+</ul>
+<p><strong>Methods:</strong></p>
+<ul>
+<li><input type="checkbox" id="checkbox24"><label for="checkbox24">Max 20 lines per method</label></li>
+<li><input type="checkbox" id="checkbox25"><label for="checkbox25">Max 3 parameters (use objects for more)</label></li>
+<li><input type="checkbox" id="checkbox26"><label for="checkbox26">No side effects in getters</label></li>
+</ul>
+<p><strong>Exception Handling:</strong></p>
+<ul>
+<li><input type="checkbox" id="checkbox27"><label for="checkbox27">Never swallow exceptions</label></li>
+<li><input type="checkbox" id="checkbox28"><label for="checkbox28">Catch specific exceptions, not </label><code>Exception</code></li>
+<li><input type="checkbox" id="checkbox29"><label for="checkbox29">Custom exception hierarchy</label></li>
+</ul>
+<p><strong>Null Safety:</strong></p>
+<ul>
+<li><input type="checkbox" id="checkbox30"><label for="checkbox30">Return </label><code>Optional&lt;T&gt;</code> instead of null</li>
+<li><input type="checkbox" id="checkbox31"><label for="checkbox31">Initialize collections on declaration</label></li>
+<li><input type="checkbox" id="checkbox32"><label for="checkbox32">Don't return null collections</label></li>
+</ul>
+<p><strong>Spring Boot:</strong></p>
+<ul>
+<li><input type="checkbox" id="checkbox33"><label for="checkbox33">Controllers return </label><code>ResponseEntity&lt;T&gt;</code></li>
+<li><input type="checkbox" id="checkbox34"><label for="checkbox34">Services use </label><code>@Transactional</code></li>
+<li><input type="checkbox" id="checkbox35"><label for="checkbox35">Repositories extend </label><code>JpaRepository</code></li>
+<li><input type="checkbox" id="checkbox36"><label for="checkbox36">DTOs for API requests/responses</label></li>
+</ul>
+<p><strong>JPA Entities:</strong></p>
+<ul>
+<li><input type="checkbox" id="checkbox37"><label for="checkbox37"></label><code>GenerationType.IDENTITY</code> for IDs</li>
+<li><input type="checkbox" id="checkbox38"><label for="checkbox38"></label><code>EnumType.STRING</code> for enums</li>
+<li><input type="checkbox" id="checkbox39"><label for="checkbox39">No N+1 queries</label></li>
+<li><input type="checkbox" id="checkbox40"><label for="checkbox40">Collections initialized to avoid null</label></li>
+</ul>
+<p><strong>Testing:</strong></p>
+<ul>
+<li><input type="checkbox" id="checkbox41"><label for="checkbox41">Test names: </label><code>method_condition_expected</code></li>
+<li><input type="checkbox" id="checkbox42"><label for="checkbox42">AAA pattern (Arrange, Act, Assert)</label></li>
+<li><input type="checkbox" id="checkbox43"><label for="checkbox43">Test behavior, not implementation</label></li>
+<li><input type="checkbox" id="checkbox44"><label for="checkbox44">Integration tests use real DB (Testcontainers)</label></li>
+</ul>
+<p><strong>Security:</strong></p>
+<ul>
+<li><input type="checkbox" id="checkbox45"><label for="checkbox45">No SQL injection (use parameterized queries)</label></li>
+<li><input type="checkbox" id="checkbox46"><label for="checkbox46">No mass assignment (use DTOs)</label></li>
+<li><input type="checkbox" id="checkbox47"><label for="checkbox47">No hardcoded secrets</label></li>
+<li><input type="checkbox" id="checkbox48"><label for="checkbox48">Input validation with </label><code>@Valid</code></li>
+</ul>
+<hr>
+<h2 id="priority">Priority</h2>
+<ol>
+<li>Read <a href="./code-review-practices.md">code-review-practices.md</a> for universal principles</li>
+<li>Prioritize: 🔴 CRITICAL &gt; 🟡 WARNING &gt; 🔵 SUGGESTION</li>
+<li>Provide concrete Java examples</li>
+<li>Be constructive — focus on improving code quality</li>
+</ol>
+
+</body>
+
+</html>

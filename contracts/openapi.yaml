@@ -1,0 +1,560 @@
+openapi: 3.1.0
+info:
+  title: Damascus Dagger Shop API
+  version: 1.0.0
+  description: |
+    REST API for the Damascus Dagger Shop, an e-commerce platform selling knives,
+    daggers, and swords crafted from Damascus Steel and Tempered Steel.
+    Guest checkout only -- no authentication required.
+    CORS is enforced at runtime for http://localhost:4200.
+
+servers:
+  - url: http://localhost:8000
+    description: Local development server
+
+paths:
+  /products:
+    get:
+      tags:
+        - Products
+      summary: List all products
+      description: Returns all products, optionally filtered by category_id.
+      operationId: getProducts
+      parameters:
+        - name: category_id
+          in: query
+          required: false
+          description: Filter products by category ID
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: A list of products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ProductResponse"
+    post:
+      tags:
+        - Products
+      summary: Create a new product
+      operationId: createProduct
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductCreate"
+      responses:
+        "201":
+          description: Product created successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductResponse"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /products/{id}:
+    get:
+      tags:
+        - Products
+      summary: Get a product by ID
+      operationId: getProduct
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Product details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductResponse"
+        "404":
+          description: Product not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    put:
+      tags:
+        - Products
+      summary: Update a product
+      operationId: updateProduct
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductUpdate"
+      responses:
+        "200":
+          description: Product updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductResponse"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Product not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      tags:
+        - Products
+      summary: Delete a product
+      operationId: deleteProduct
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Product deleted successfully
+        "404":
+          description: Product not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /categories:
+    get:
+      tags:
+        - Categories
+      summary: List all categories
+      operationId: getCategories
+      responses:
+        "200":
+          description: A list of categories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CategoryResponse"
+    post:
+      tags:
+        - Categories
+      summary: Create a new category
+      operationId: createCategory
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CategoryCreate"
+      responses:
+        "201":
+          description: Category created successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CategoryResponse"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /categories/{id}:
+    put:
+      tags:
+        - Categories
+      summary: Update a category
+      operationId: updateCategory
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CategoryUpdate"
+      responses:
+        "200":
+          description: Category updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CategoryResponse"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Category not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      tags:
+        - Categories
+      summary: Delete a category
+      operationId: deleteCategory
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Category deleted successfully
+        "404":
+          description: Category not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /inventory/{product_id}:
+    get:
+      tags:
+        - Inventory
+      summary: Get inventory for a product
+      operationId: getInventory
+      parameters:
+        - name: product_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Inventory details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InventoryResponse"
+        "404":
+          description: Inventory not found for product
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    put:
+      tags:
+        - Inventory
+      summary: Update inventory for a product
+      operationId: updateInventory
+      parameters:
+        - name: product_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InventoryUpdate"
+      responses:
+        "200":
+          description: Inventory updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InventoryResponse"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Inventory not found for product
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /checkout:
+    post:
+      tags:
+        - Checkout
+      summary: Submit a checkout order (mock)
+      description: |
+        Validates customer details and cart items, returns a success message.
+        Does not persist any order data to the database.
+      operationId: checkout
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CheckoutRequest"
+      responses:
+        "200":
+          description: Checkout processed successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CheckoutResponse"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+components:
+  schemas:
+    ProductResponse:
+      type: object
+      required:
+        - id
+        - name
+        - price
+        - image_url
+        - category_id
+        - created_at
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+          minLength: 3
+          maxLength: 200
+        description:
+          type:
+            - string
+            - "null"
+          maxLength: 1000
+        price:
+          type: number
+          minimum: 0.01
+          maximum: 999999.99
+        material:
+          type:
+            - string
+            - "null"
+          maxLength: 50
+        image_url:
+          type: string
+        category_id:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+
+    ProductCreate:
+      type: object
+      required:
+        - name
+        - price
+        - image_url
+        - category_id
+      properties:
+        name:
+          type: string
+          minLength: 3
+          maxLength: 200
+        description:
+          type:
+            - string
+            - "null"
+          maxLength: 1000
+        price:
+          type: number
+          minimum: 0.01
+          maximum: 999999.99
+        material:
+          type:
+            - string
+            - "null"
+          maxLength: 50
+        image_url:
+          type: string
+        category_id:
+          type: integer
+
+    ProductUpdate:
+      type: object
+      properties:
+        name:
+          type:
+            - string
+            - "null"
+          minLength: 3
+          maxLength: 200
+        description:
+          type:
+            - string
+            - "null"
+          maxLength: 1000
+        price:
+          type:
+            - number
+            - "null"
+          minimum: 0.01
+          maximum: 999999.99
+        material:
+          type:
+            - string
+            - "null"
+          maxLength: 50
+        image_url:
+          type:
+            - string
+            - "null"
+        category_id:
+          type:
+            - integer
+            - "null"
+
+    CategoryResponse:
+      type: object
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type:
+            - string
+            - "null"
+
+    CategoryCreate:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+        description:
+          type:
+            - string
+            - "null"
+
+    CategoryUpdate:
+      type: object
+      properties:
+        name:
+          type:
+            - string
+            - "null"
+        description:
+          type:
+            - string
+            - "null"
+
+    InventoryResponse:
+      type: object
+      required:
+        - id
+        - product_id
+        - quantity_available
+        - last_updated
+      properties:
+        id:
+          type: integer
+        product_id:
+          type: integer
+        quantity_available:
+          type: integer
+          minimum: 0
+          maximum: 9999
+        last_updated:
+          type: string
+          format: date-time
+
+    InventoryUpdate:
+      type: object
+      required:
+        - quantity_available
+      properties:
+        quantity_available:
+          type: integer
+          minimum: 0
+          maximum: 9999
+
+    CheckoutRequest:
+      type: object
+      required:
+        - customer_name
+        - customer_email
+        - items
+      properties:
+        customer_name:
+          type: string
+          minLength: 2
+          maxLength: 100
+          pattern: "^[a-zA-Z ]+$"
+        customer_email:
+          type: string
+          format: email
+        items:
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/CartItem"
+
+    CartItem:
+      type: object
+      required:
+        - product_id
+        - quantity
+      properties:
+        product_id:
+          type: integer
+        quantity:
+          type: integer
+          minimum: 1
+          maximum: 99
+
+    CheckoutResponse:
+      type: object
+      required:
+        - message
+        - order_id
+      properties:
+        message:
+          type: string
+        order_id:
+          type: string
+
+    ErrorResponse:
+      type: object
+      required:
+        - detail
+      properties:
+        detail:
+          type: string

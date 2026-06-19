@@ -1,0 +1,25 @@
+{
+  "models": [
+    {
+      "id": "claude-haiku-4-5",
+      "name": "Claude Haiku 4.5",
+      "speed": "Fastest",
+      "description": "Best for simple, focused, repetitive tasks. Lowest cost and highest throughput. Ideal for generating boilerplate, test scaffolding, and straightforward code generation where deep reasoning is not required.",
+      "bestFor": ["test generation", "boilerplate", "formatting", "simple queries", "documentation stubs"]
+    },
+    {
+      "id": "claude-sonnet-4-6",
+      "name": "Claude Sonnet 4.6",
+      "speed": "Balanced",
+      "description": "Best for most engineering tasks. Strong reasoning, code generation, and analysis with moderate cost. The recommended default for agents that need to understand context, make design decisions, and write production-quality code.",
+      "bestFor": ["feature development", "code review", "API design", "refactoring", "debugging", "schema design"]
+    },
+    {
+      "id": "claude-opus-4-6",
+      "name": "Claude Opus 4.6",
+      "speed": "Most Thorough",
+      "description": "Most capable model. Best for complex architecture decisions, deep security analysis, intricate system design, and tasks requiring long-horizon reasoning across many interdependencies. Higher cost — use when depth matters most.",
+      "bestFor": ["architecture design", "security auditing", "complex debugging", "ML system design", "strategic trade-off analysis"]
+    }
+  ]
+}

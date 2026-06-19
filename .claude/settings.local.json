@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip --version)",
+      "Bash(npm --version)",
+      "Bash(npx ng:*)",
+      "Bash(pip install:*)",
+      "Bash(python -c \"from backend.database import Base, engine; from backend.models import Product, Cart, CartItem, Order, OrderItem; from backend.schemas import ProductSchema, CartSchema, CreateOrderRequest; print\\('All backend imports OK'\\)\")"
+    ]
+  }
+}

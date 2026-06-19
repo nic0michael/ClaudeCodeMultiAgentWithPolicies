@@ -1,0 +1,322 @@
+
+> frontend@0.0.0 start
+> ng serve
+
+[1m[33mComponent HMR has been enabled, see https://angular.dev/hmr for more info.[39m[22m
+[33m>[39m Building...
+[32m√[39m Building...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m        [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m         [2m | [22m[36m160.01 kB[39m[2m | [22m
+[32mpolyfills.js[39m       [2m | [22m[2mpolyfills[22m    [2m | [22m [36m89.77 kB[39m[2m | [22m
+[32mstyles.css[39m         [2m | [22m[2mstyles[22m       [2m | [22m[36m399 bytes[39m[2m | [22m
+
+[1m [22m                  [2m | [22m[1mInitial total[22m[2m | [22m[1m250.18 kB[22m
+
+Application bundle generation complete. [1.405 seconds]
+
+Watch mode enabled. Watching for file changes...
+NOTE: Raw file sizes do not reflect development server per-request transformations.
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m4200[22m/[39m
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m160.04 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.554 seconds]
+
+Page reload sent to client(s).
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m        [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m         [2m | [22m[36m160.04 kB[39m[2m | [22m
+[32mpolyfills.js[39m       [2m | [22m[2mpolyfills[22m    [2m | [22m [36m89.77 kB[39m[2m | [22m
+[32mstyles.css[39m         [2m | [22m[2mstyles[22m       [2m | [22m[36m399 bytes[39m[2m | [22m
+
+[1m [22m                  [2m | [22m[1mInitial total[22m[2m | [22m[1m250.20 kB[22m
+
+Application bundle generation complete. [0.338 seconds]
+
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m160.21 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.373 seconds]
+
+Page reload sent to client(s).
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m160.21 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.265 seconds]
+
+Page reload sent to client(s).
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.621 seconds]
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mNG9: Property 'getImageUrl' does not exist on type 'ProductListComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/components/product-list/product-list.component.ts:54:23:
+[37m      54 │                 [src]="[32mgetImageUrl[37m(product.image_url)"
+         ╵                        [32m~~~~~~~~~~~[0m
+
+[39m[22m
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.317 seconds]
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mNG9: Property 'getImageUrl' does not exist on type 'ProductListComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/components/product-list/product-list.component.ts:54:23:
+[37m      54 │                 [src]="[32mgetImageUrl[37m(product.image_url)"
+         ╵                        [32m~~~~~~~~~~~[0m
+
+[39m[22m
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m        [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m         [2m | [22m[36m160.39 kB[39m[2m | [22m
+[32mpolyfills.js[39m       [2m | [22m[2mpolyfills[22m    [2m | [22m [36m89.77 kB[39m[2m | [22m
+[32mstyles.css[39m         [2m | [22m[2mstyles[22m       [2m | [22m[36m399 bytes[39m[2m | [22m
+
+[1m [22m                  [2m | [22m[1mInitial total[22m[2m | [22m[1m250.56 kB[22m
+
+Application bundle generation complete. [0.293 seconds]
+
+Page reload sent to client(s).
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m160.39 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.332 seconds]
+
+Page reload sent to client(s).
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.267 seconds]
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mNG9: Property 'getImageUrl' does not exist on type 'ProductDetailComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/components/product-detail/product-detail.component.ts:30:21:
+[37m      30 │               [src]="[32mgetImageUrl[37m(product.image_url)"
+         ╵                      [32m~~~~~~~~~~~[0m
+
+[39m[22m
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m        [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m         [2m | [22m[36m160.60 kB[39m[2m | [22m
+[32mpolyfills.js[39m       [2m | [22m[2mpolyfills[22m    [2m | [22m [36m89.77 kB[39m[2m | [22m
+[32mstyles.css[39m         [2m | [22m[2mstyles[22m       [2m | [22m[36m399 bytes[39m[2m | [22m
+
+[1m [22m                  [2m | [22m[1mInitial total[22m[2m | [22m[1m250.77 kB[22m
+
+Application bundle generation complete. [0.233 seconds]
+
+Page reload sent to client(s).
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m165.72 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.325 seconds]
+
+Page reload sent to client(s).
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m        [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m         [2m | [22m[36m165.72 kB[39m[2m | [22m
+[32mpolyfills.js[39m       [2m | [22m[2mpolyfills[22m    [2m | [22m [36m89.77 kB[39m[2m | [22m
+[32mstyles.css[39m         [2m | [22m[2mstyles[22m       [2m | [22m[36m399 bytes[39m[2m | [22m
+
+[1m [22m                  [2m | [22m[1mInitial total[22m[2m | [22m[1m255.89 kB[22m
+
+Application bundle generation complete. [0.172 seconds]
+
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.087 seconds]
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'uploadProductImage' does not exist on type 'ProductService'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/components/admin/admin-products/admin-products.component.ts:252:32:
+[37m      252 │ ...  this.productService.[32muploadProductImage[37m(product.id, this.sele...
+          ╵                          [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'uploadProductImage' does not exist on type 'ProductService'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/components/admin/admin-products/admin-products.component.ts:267:32:
+[37m      267 │ ...  this.productService.[32muploadProductImage[37m(product.id, this.sele...
+          ╵                          [32m~~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.165 seconds]
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'uploadProductImage' does not exist on type 'ProductService'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/components/admin/admin-products/admin-products.component.ts:252:32:
+[37m      252 │ ...  this.productService.[32muploadProductImage[37m(product.id, this.sele...
+          ╵                          [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'uploadProductImage' does not exist on type 'ProductService'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/components/admin/admin-products/admin-products.component.ts:267:32:
+[37m      267 │ ...  this.productService.[32muploadProductImage[37m(product.id, this.sele...
+          ╵                          [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2304: Cannot find name 'environment'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/components/product-list/product-list.component.ts:189:14:
+[37m      189 │     return `${[32menvironment[37m.apiBase}/images/${imageUrl}`;
+          ╵               [32m~~~~~~~~~~~[0m
+
+[39m[22m
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.108 seconds]
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'uploadProductImage' does not exist on type 'ProductService'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/components/admin/admin-products/admin-products.component.ts:252:32:
+[37m      252 │ ...  this.productService.[32muploadProductImage[37m(product.id, this.sele...
+          ╵                          [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'uploadProductImage' does not exist on type 'ProductService'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/components/admin/admin-products/admin-products.component.ts:267:32:
+[37m      267 │ ...  this.productService.[32muploadProductImage[37m(product.id, this.sele...
+          ╵                          [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mNG9: Property 'getImageUrl' does not exist on type 'ProductListComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/components/product-list/product-list.component.ts:53:23:
+[37m      53 │                 [src]="[32mgetImageUrl[37m(product.image_url)"
+         ╵                        [32m~~~~~~~~~~~[0m
+
+[39m[22m
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.113 seconds]
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'uploadProductImage' does not exist on type 'ProductService'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/components/admin/admin-products/admin-products.component.ts:252:32:
+[37m      252 │ ...  this.productService.[32muploadProductImage[37m(product.id, this.sele...
+          ╵                          [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'uploadProductImage' does not exist on type 'ProductService'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/components/admin/admin-products/admin-products.component.ts:267:32:
+[37m      267 │ ...  this.productService.[32muploadProductImage[37m(product.id, this.sele...
+          ╵                          [32m~~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.189 seconds]
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'uploadProductImage' does not exist on type 'ProductService'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/components/admin/admin-products/admin-products.component.ts:252:32:
+[37m      252 │ ...  this.productService.[32muploadProductImage[37m(product.id, this.sele...
+          ╵                          [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'uploadProductImage' does not exist on type 'ProductService'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/components/admin/admin-products/admin-products.component.ts:267:32:
+[37m      267 │ ...  this.productService.[32muploadProductImage[37m(product.id, this.sele...
+          ╵                          [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2304: Cannot find name 'environment'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/components/product-detail/product-detail.component.ts:127:14:
+[37m      127 │     return `${[32menvironment[37m.apiBase}/images/${imageUrl}`;
+          ╵               [32m~~~~~~~~~~~[0m
+
+[39m[22m
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.100 seconds]
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'uploadProductImage' does not exist on type 'ProductService'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/components/admin/admin-products/admin-products.component.ts:252:32:
+[37m      252 │ ...  this.productService.[32muploadProductImage[37m(product.id, this.sele...
+          ╵                          [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'uploadProductImage' does not exist on type 'ProductService'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/components/admin/admin-products/admin-products.component.ts:267:32:
+[37m      267 │ ...  this.productService.[32muploadProductImage[37m(product.id, this.sele...
+          ╵                          [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mNG9: Property 'getImageUrl' does not exist on type 'ProductDetailComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/components/product-detail/product-detail.component.ts:29:21:
+[37m      29 │               [src]="[32mgetImageUrl[37m(product.image_url)"
+         ╵                      [32m~~~~~~~~~~~[0m
+
+[39m[22m
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+Application bundle generation failed. [0.101 seconds]
+
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'uploadProductImage' does not exist on type 'ProductService'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/components/admin/admin-products/admin-products.component.ts:252:32:
+[37m      252 │ ...  this.productService.[32muploadProductImage[37m(product.id, this.sele...
+          ╵                          [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'uploadProductImage' does not exist on type 'ProductService'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/components/admin/admin-products/admin-products.component.ts:267:32:
+[37m      267 │ ...  this.productService.[32muploadProductImage[37m(product.id, this.sele...
+          ╵                          [32m~~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m        [2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m         [2m | [22m[36m160.16 kB[39m[2m | [22m
+[32mpolyfills.js[39m       [2m | [22m[2mpolyfills[22m    [2m | [22m [36m89.77 kB[39m[2m | [22m
+[32mstyles.css[39m         [2m | [22m[2mstyles[22m       [2m | [22m[36m399 bytes[39m[2m | [22m
+
+[1m [22m                  [2m | [22m[1mInitial total[22m[2m | [22m[1m250.33 kB[22m
+
+Application bundle generation complete. [0.148 seconds]
+
+Page reload sent to client(s).
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m160.12 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.285 seconds]
+
+Page reload sent to client(s).
+[33m>[39m Changes detected. Rebuilding...
+[32m√[39m Changes detected. Rebuilding...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m[2m | [22m [1mRaw size[22m
+[32mmain.js[39m            [2m | [22m[2mmain[22m [2m | [22m[36m160.08 kB[39m[2m | [22m
+
+Application bundle generation complete. [0.088 seconds]
+
+Page reload sent to client(s).
+ [1mPort 4200 is already in use.
+Would you like to use a different port?[22m [2m(Y/n)[22m[47G
